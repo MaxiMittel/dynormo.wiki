@@ -1,5 +1,3 @@
-# Dynormo: Getting Started Documentation
-
 ## Introduction
 Welcome to the getting started guide for Dynormo, a powerful npm package that provides a typesafe DynamoDB ORM (Object-Relational Mapping) solution. Dynormo simplifies the process of interacting with DynamoDB by providing a clean and intuitive API, while ensuring type safety and reducing the chance of runtime errors.
 
