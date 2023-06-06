@@ -21,7 +21,7 @@ The `findOne` function returns a Promise that resolves to either the found item 
 
 ### Example Usage
 
-```javascript
+```typescript
 const foundItem = await client.entity.findOne("pk", "sk");
 if (foundItem) {
   // Item found
@@ -30,4 +30,85 @@ if (foundItem) {
   // Item not found
   console.log("Item not found");
 }
+```
+
+## `findMany`
+
+### Description
+
+The `findMany` function retrieves a list of items from a table based on the provided filter expression and optional key condition. It returns a Promise that resolves to either the found items or an empty array if no items are found. The datatype of the item list returned on success is the base type of the specified entity.
+
+### Parameters
+
+The `findMany` function takes one paramter of type `_Entity_FindManyInput`. The `_Entity_FindManyInput` type is defined as follows:
+
+```typescript
+type _Entity_FilterExpression = {
+  OR?: _Entity_FilterExpression[];
+  AND?: _Entity_FilterExpression[];
+  NOT?: _Entity_FilterExpression[];
+
+  // Other attributes defined in the entity e.g.
+  stringAttr?: FilterExpression<string> | string;
+  numberAttr?: FilterExpression<number> | number;
+  dateAttr?: FilterExpression<Date> | Date;
+};
+
+type _Entity_KeyCondition = {
+  OR?: _Entity_KeyCondition[];
+  AND?: _Entity_KeyCondition[];
+  NOT?: _Entity_KeyCondition[];
+
+  // Key attributes defined in the entity e.g.
+  partitionKey?: FilterExpression<string> | string;
+  sortKey?: FilterExpression<string> | string;
+};
+
+type _Entity_FindManyInput = {
+  where?: _Entity_FilterExpression;
+  key?: _Entity_KeyCondition;
+  limit?: number;
+  startKey?: any;
+};
+```
+
+The `where` attribute is used to define the filter expression for the query. The `key` attribute is used to define the key condition for the query. The `limit` attribute is used to define the maximum number of items to return. The `startKey` attribute is used to define the start key for the query. The `startKey` attribute is only used when paginating results.
+When no `key` attribute is provided, the `findMany` function will use a `SCAN` operation to retrieve the items. When a `key` attribute is provided, the `findMany` function will use a `QUERY` operation to retrieve the items.
+
+#### Function Signature
+
+```typescript
+findMany(query: _Entity_FindManyInput): Promise<_Entity_FindManyOutput>;
+```
+
+### Returns
+
+The `findMany` function returns a Promise that resolves to a `_Entity_FindManyOutput` object. The `_Entity_FindManyOutput` object is defined as follows:
+
+```typescript
+type _Entity_FindManyOutput = {
+  items: _Entity_Entity[];
+  count: number;
+  lastKey?: any;
+};
+```
+
+The `items` attribute is an array of items that match the query. The `count` attribute is the number of items that match the query. The `lastKey` attribute is the last key of the query. The `lastKey` attribute is only returned when paginating results.
+
+### Example Usage
+
+```typescript
+const items = await client.entity.findMany({
+    where: {
+        stringAttr: "someValue",
+        numberAttr: {
+            $gt: 10
+        }
+    },
+    key: {
+        partitionKey: {
+            beginsWith: "somePrefix"
+        }
+    },
+});
 ```
