@@ -99,16 +99,63 @@ The `items` attribute is an array of items that match the query. The `count` att
 
 ```typescript
 const items = await client.entity.findMany({
-    where: {
-        stringAttr: "someValue",
-        numberAttr: {
-            gt: 10
-        }
+  where: {
+    stringAttr: "someValue",
+    numberAttr: {
+      gt: 10,
     },
-    key: {
-        partitionKey: {
-            beginsWith: "somePrefix"
-        }
+  },
+  key: {
+    partitionKey: {
+      beginsWith: "somePrefix",
     },
+  },
+});
+```
+
+## `findFirst`
+
+### Description
+
+The `findFirst` function retrieves a single item from a table based on the provided filter expression and optional key condition. It returns a Promise that resolves to either the found item or `null` if no item is found. The datatype returned on success is the base type (`_Entity_Entity`) of the specified entity.
+
+### Parameters
+
+The `findFirst` function takes the same paramter as the `findMany`function but without the `limit` and `startKey` attributes. The `_Entity_FindFirstInput` type is defined as follows:
+
+```typescript
+type _Entity_FindFirstInput = {
+  where?: _Entity_FilterExpression;
+  key?: _Entity_KeyCondition;
+};
+```
+
+The `where` attribute is used to define the filter expression for the query. The `key` attribute is used to define the key condition for the query. When no `key` attribute is provided, the `findFirst` function will use a `SCAN` operation to retrieve the items. When a `key` attribute is provided, the `findFirst` function will use a `QUERY` operation to retrieve the items.
+
+#### Function Signature
+
+```typescript
+findFirst(query: _Entity_FindFirstInput): Promise<_Entity_Entity | null>;
+```
+
+### Returns
+
+The `findFirst` function returns a Promise that resolves to a `_Entity_Entity` object or `null` if no item is found.
+
+### Example Usage
+
+```typescript
+const item = await client.entity.findFirst({
+  where: {
+    stringAttr: "someValue",
+    numberAttr: {
+      gt: 10,
+    },
+  },
+  key: {
+    partitionKey: {
+      beginsWith: "somePrefix",
+    },
+  },
 });
 ```
