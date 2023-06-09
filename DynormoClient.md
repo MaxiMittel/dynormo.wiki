@@ -11,8 +11,8 @@ The `findOne` function can take up to two parameters: `partitionKey` and `sortKe
 #### Function Signature
 
 ```typescript
-findOne(partitionKey: string, sortKey: string): Promise<T | null>
-findOne(partitionKey: string): Promise<T | null>
+findOne(partitionKey: string, sortKey: string): Promise<_Entity_Entity | null>
+findOne(partitionKey: string): Promise<_Entity_Entity | null>
 ```
 
 ### Returns
@@ -102,7 +102,7 @@ const items = await client.entity.findMany({
     where: {
         stringAttr: "someValue",
         numberAttr: {
-            $gt: 10
+            gt: 10
         }
     },
     key: {
