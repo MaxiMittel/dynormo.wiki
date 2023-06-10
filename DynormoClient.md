@@ -321,3 +321,33 @@ await client.entity.deleteMany({
   },
 });
 ```
+
+## `update`
+
+### Description
+
+The `update` function updates an item in a table, given the key attributes of the item and the attributes to update.
+
+### Parameters
+
+The parameters of the `update` function vary depending on your entity defintion. The first parameter is always the partitionKey. If your entity has a sortKey, the second parameter is the sortKey. The third parameter is an object containing the attributes to update. The names of the key attributes are defined in the entity definition.
+
+#### Function Signature
+
+```typescript
+update(partitionKey: string, sortKey: string, item: Update_Entity_Input): Promise<_Entity_Entity>;
+```
+
+### Returns
+
+The `update` function returns a Promise that resolves to the updated `_Entity_Entity` object.
+
+### Example Usage
+
+```typescript
+await client.entity.update("somePartitionKey", "someSortKey", {
+  stringAttr: "someValue",
+  numberAttr: 10,
+  dateAttr: new Date(),
+});
+```
