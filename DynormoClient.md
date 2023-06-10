@@ -113,6 +113,56 @@ const items = await client.entity.findMany({
 });
 ```
 
+## `findAll`
+
+### Description
+
+**NOTE:** For large tables, the `findAll` function can be very expensive. It is recommended to use the `findMany` function instead.
+
+The `findAll` function retrieves a list of all items from a table matching the provided filter expression and optional key condition. It returns a Promise that resolves to either the found items or an empty array if no items are found. The datatype of the item list returned on success is the base type of the specified entity.
+
+### Parameters
+
+The `findAll` function takes one paramter of type `_Entity_FindAllInput`. The `_Entity_FindAllInput` type is defined as follows:
+
+```typescript
+type _Entity_FindAllInput = {
+  where?: _Entity_FilterExpression;
+  key?: _Entity_KeyCondition;
+  limit?: number;
+};
+```
+
+The `where` attribute is used to define the filter expression for the query. The `key` attribute is used to define the key condition for the query. The `limit` attribute is used to define the maximum number of items to return, it is recommended to not set this. The `startKey` attribute is used to define the start key for the query. The `startKey` attribute is only used when paginating results. When no `key` attribute is provided, the `findAll` function will use a `SCAN` operation to retrieve the items. When a `key` attribute is provided, the `findAll` function will use a `QUERY` operation to retrieve the items.
+
+#### Function Signature
+
+```typescript
+findAll(query: _Entity_FindAllInput): Promise<_Entity_Entity[]>;
+```
+
+### Returns
+
+The `findAll` function returns a Promise that resolves to an array of items that match the query.
+
+### Example Usage
+
+```typescript
+const items = await client.entity.findAll({
+  where: {
+    stringAttr: "someValue",
+    numberAttr: {
+      gt: 10,
+    },
+  },
+  key: {
+    partitionKey: {
+      beginsWith: "somePrefix",
+    },
+  },
+});
+```
+
 ## `findFirst`
 
 ### Description
