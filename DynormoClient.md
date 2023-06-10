@@ -1,3 +1,59 @@
+### Description
+
+The `DynormoClient` class is the main class of the Dynormo library. It is used to create a client object that can be used to interact with DynamoDB tables and the defined entities. How to create entities is described in the [Entity](#entity) section.
+
+### Initialization
+
+```typescript
+const client = new DynormoClient({
+  client: new DynamoDBClient({
+    region: "eu-central-1",
+  }),
+});
+```
+
+The `DynormoClient` class takes one parameter of type `DynormoClientOptions`. The `DynormoClientOptions` type is defined as follows:
+
+```typescript
+export type DynormoClientOptions = {
+  endpoint?: string;
+  region?: string;
+  credentials?: {
+    accessKeyId: string;
+    secretAccessKey: string;
+    sessionToken?: string;
+  };
+  client?: DynamoDBClient;
+};
+```
+
+You can pass your own `DynamoDBClient` instance to the `DynormoClient` constructor. If you do not pass a `DynamoDBClient` instance, the `DynormoClient` will create one for you using the provided options.
+
+### Usage
+Once the `generate` command was executed the `DynormoClient` class can be imported from the generated `dynormo` module.
+
+```typescript
+import { DynormoClient } from ".dynormo";
+```
+
+Once an instance of the `DynormoClient` class is created, you can use it to interact with DynamoDB tables and the defined entities.
+
+```typescript
+const client = new DynormoClient({
+  client: new DynamoDBClient({
+    region: "eu-central-1",
+  }),
+});
+```
+
+**NOTE**: It is recommended to create a single instance of the `DynormoClient` class and reuse it throughout your application.
+
+The entites will be available on the `client` object. The name of the entity is the name of the entity specified in your entity defintion in **lowercase**.
+
+```typescript
+const item = await client.yourentityname.findOne("pk", "sk");
+```
+
 ## `create`
 
 ### Description
