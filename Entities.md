@@ -16,20 +16,20 @@ Dynormo supports the following generators:
 
 Dynormo supports the following attribute types:
 
-- `string`
-- `number`
-- `boolean`
-- `date`
-- `list`
-- `map`
-- `set`
-- `list<string>`
-- `list<number>`
-- `list<boolean>`
-- `list<date>`
-- `list<map>`
-- `set<string>`
-- `set<number>`
+- `string` An arbitrary string
+- `number` A number
+- `boolean` A boolean value `true` or `false`
+- `date` A date in ISO 8601 format
+- `list` A list of values 
+- `map` A map of key value pairs
+- `set` A set of values
+- `list<string>` A list of strings
+- `list<number>` A list of numbers
+- `list<boolean>` A list of booleans
+- `list<date>` A list of dates
+- `list<map>` A list of key value pairs
+- `set<string>` A set of strings
+- `set<number>` A set of numbers
 
 ## Attribute Options
 
