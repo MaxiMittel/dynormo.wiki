@@ -206,3 +206,68 @@ const item = await client.entity.create({
   dateAttr: new Date(),
 });
 ```
+
+## `delete`
+
+### Description
+
+The `delete` function deletes an item from a table, given the key attributes of the item.
+
+### Parameters
+
+The `delete` function can take up to two parameters: `partitionKey` and `sortKey`. It can be called with either the partitionKey, the sortKey, or a combination of both. If no sortKey is specified in your entity, the `delete` function will only have the partitionKey as a parameter. If a static value is defined for either of the key attributes, that parameter can be omitted in the `delete` function. The names of the key attributes are defined in the entity definition.
+
+#### Function Signature
+
+```typescript
+delete(partitionKey: string, sortKey: string): Promise<void>;
+delete(partitionKey: string): Promise<void>;
+```
+
+### Returns
+
+The `delete` function returns a Promise that resolves if the item was deleted successfully.
+
+### Example Usage
+
+```typescript
+await client.entity.delete("somePartitionKey", "someSortKey");
+```
+
+## `deleteMany`
+
+### Description
+
+The `deleteMany` function deletes multiple items from a table based on the provided filter expression and optional key condition.
+
+### Parameters
+
+The `deleteMany` function takes the same paramter as the `findMany` function, which you can read about [here](#findmany).
+
+#### Function Signature
+
+```typescript
+deleteMany(query: _Entity_FindManyInput): Promise<void>;
+```
+
+### Returns
+
+The `deleteMany` function returns a Promise that resolves if the item was deleted successfully.
+
+### Example Usage
+
+```typescript
+await client.entity.deleteMany({
+  where: {
+    stringAttr: "someValue",
+    numberAttr: {
+      gt: 10,
+    },
+  },
+  key: {
+    partitionKey: {
+      beginsWith: "somePrefix",
+    },
+  },
+});
+```
