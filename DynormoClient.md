@@ -127,10 +127,12 @@ The `findFirst` function takes the same paramter as the `findMany`function but w
 type _Entity_FindFirstInput = {
   where?: _Entity_FilterExpression;
   key?: _Entity_KeyCondition;
+  limit?: number;
 };
 ```
 
 The `where` attribute is used to define the filter expression for the query. The `key` attribute is used to define the key condition for the query. When no `key` attribute is provided, the `findFirst` function will use a `SCAN` operation to retrieve the items. When a `key` attribute is provided, the `findFirst` function will use a `QUERY` operation to retrieve the items.
+The `limit` attribute is used to define the maximum number of items that will be searched.
 
 #### Function Signature
 
@@ -157,5 +159,50 @@ const item = await client.entity.findFirst({
       beginsWith: "somePrefix",
     },
   },
+});
+```
+
+## `create`
+
+### Description
+
+The `create` function creates a new item in a table. It returns a Promise that resolves to the created item. The datatype returned on success is the base type (`_Entity_Entity`) of the specified entity.
+
+### Parameters
+
+The `create` function takes one paramter of type `Create_Entity_Input`. The `Create_Entity_Input` type is defined as follows:
+
+```typescript
+type Create_Entity_Input = {
+  // Key attributes defined in the entity e.g.
+  partitionKey?: string;
+  sortKey: string;
+  stringAttr: string;
+  numberAttr: number;
+  dateAttr: Date;
+};
+```
+
+All attributes defined in the entity are required when creating a new item. Attributes marked as nullable, have a default value or have a generator assigned to them are optional. When a nullable attribute is not provided, it will be set to `null` in the created item. When an attribute with a default value is not provided, it will be set to the default value in the created item. When an attribute with a generator is not provided, it will be set to the generated value in the created item.
+
+#### Function Signature
+
+```typescript
+create(item: Create_Entity_Input): Promise<_Entity_Entity>;
+```
+
+### Returns
+
+The `create` function returns a Promise that resolves to the created `_Entity_Entity` object.
+
+### Example Usage
+
+```typescript
+const item = await client.entity.create({
+  partitionKey: "somePartitionKey",
+  sortKey: "someSortKey",
+  stringAttr: "someValue",
+  numberAttr: 10,
+  dateAttr: new Date(),
 });
 ```
