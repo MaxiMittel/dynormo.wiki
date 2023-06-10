@@ -1,3 +1,82 @@
+## `create`
+
+### Description
+
+The `create` function creates a new item in a table. It returns a Promise that resolves to the created item. The datatype returned on success is the base type (`_Entity_Entity`) of the specified entity.
+
+### Parameters
+
+The `create` function takes one paramter of type `Create_Entity_Input`. The `Create_Entity_Input` type is defined as follows:
+
+```typescript
+type Create_Entity_Input = {
+  // Key attributes defined in the entity e.g.
+  partitionKey?: string;
+  sortKey: string;
+  stringAttr: string;
+  numberAttr: number;
+  dateAttr: Date;
+};
+```
+
+All attributes defined in the entity are required when creating a new item. Attributes marked as nullable, have a default value or have a generator assigned to them are optional. When a nullable attribute is not provided, it will be set to `null` in the created item. When an attribute with a default value is not provided, it will be set to the default value in the created item. When an attribute with a generator is not provided, it will be set to the generated value in the created item.
+
+#### Function Signature
+
+```typescript
+create(item: Create_Entity_Input): Promise<_Entity_Entity>;
+```
+
+### Returns
+
+The `create` function returns a Promise that resolves to the created `_Entity_Entity` object.
+
+### Example Usage
+
+```typescript
+const item = await client.entity.create({
+  partitionKey: "somePartitionKey",
+  sortKey: "someSortKey",
+  stringAttr: "someValue",
+  numberAttr: 10,
+  dateAttr: new Date(),
+});
+```
+
+---
+
+## `update`
+
+### Description
+
+The `update` function updates an item in a table, given the key attributes of the item and the attributes to update.
+
+### Parameters
+
+The parameters of the `update` function vary depending on your entity defintion. The first parameter is always the partitionKey. If your entity has a sortKey, the second parameter is the sortKey. The third parameter is an object containing the attributes to update. The names of the key attributes are defined in the entity definition.
+
+#### Function Signature
+
+```typescript
+update(partitionKey: string, sortKey: string, item: Update_Entity_Input): Promise<_Entity_Entity>;
+```
+
+### Returns
+
+The `update` function returns a Promise that resolves to the updated `_Entity_Entity` object.
+
+### Example Usage
+
+```typescript
+await client.entity.update("somePartitionKey", "someSortKey", {
+  stringAttr: "someValue",
+  numberAttr: 10,
+  dateAttr: new Date(),
+});
+```
+
+---
+
 ## `findOne`
 
 ### Description
@@ -212,50 +291,7 @@ const item = await client.entity.findFirst({
 });
 ```
 
-## `create`
-
-### Description
-
-The `create` function creates a new item in a table. It returns a Promise that resolves to the created item. The datatype returned on success is the base type (`_Entity_Entity`) of the specified entity.
-
-### Parameters
-
-The `create` function takes one paramter of type `Create_Entity_Input`. The `Create_Entity_Input` type is defined as follows:
-
-```typescript
-type Create_Entity_Input = {
-  // Key attributes defined in the entity e.g.
-  partitionKey?: string;
-  sortKey: string;
-  stringAttr: string;
-  numberAttr: number;
-  dateAttr: Date;
-};
-```
-
-All attributes defined in the entity are required when creating a new item. Attributes marked as nullable, have a default value or have a generator assigned to them are optional. When a nullable attribute is not provided, it will be set to `null` in the created item. When an attribute with a default value is not provided, it will be set to the default value in the created item. When an attribute with a generator is not provided, it will be set to the generated value in the created item.
-
-#### Function Signature
-
-```typescript
-create(item: Create_Entity_Input): Promise<_Entity_Entity>;
-```
-
-### Returns
-
-The `create` function returns a Promise that resolves to the created `_Entity_Entity` object.
-
-### Example Usage
-
-```typescript
-const item = await client.entity.create({
-  partitionKey: "somePartitionKey",
-  sortKey: "someSortKey",
-  stringAttr: "someValue",
-  numberAttr: 10,
-  dateAttr: new Date(),
-});
-```
+---
 
 ## `delete`
 
@@ -319,35 +355,5 @@ await client.entity.deleteMany({
       beginsWith: "somePrefix",
     },
   },
-});
-```
-
-## `update`
-
-### Description
-
-The `update` function updates an item in a table, given the key attributes of the item and the attributes to update.
-
-### Parameters
-
-The parameters of the `update` function vary depending on your entity defintion. The first parameter is always the partitionKey. If your entity has a sortKey, the second parameter is the sortKey. The third parameter is an object containing the attributes to update. The names of the key attributes are defined in the entity definition.
-
-#### Function Signature
-
-```typescript
-update(partitionKey: string, sortKey: string, item: Update_Entity_Input): Promise<_Entity_Entity>;
-```
-
-### Returns
-
-The `update` function returns a Promise that resolves to the updated `_Entity_Entity` object.
-
-### Example Usage
-
-```typescript
-await client.entity.update("somePartitionKey", "someSortKey", {
-  stringAttr: "someValue",
-  numberAttr: 10,
-  dateAttr: new Date(),
 });
 ```
