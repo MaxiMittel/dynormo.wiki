@@ -24,10 +24,15 @@ export type DynormoClientOptions = {
     sessionToken?: string;
   };
   client?: DynamoDBClient;
+  tables?: {
+    [key: string]: string;
+  }
 };
 ```
 
 You can pass your own `DynamoDBClient` instance to the `DynormoClient` constructor. If you do not pass a `DynamoDBClient` instance, the `DynormoClient` will create one for you using the provided options.
+
+The tables option is an object that maps the name of the table to the name of the entity. This is useful when you want to use a different name for the table than specified in the entity definition or when you want to use different tables for different environments.
 
 ### Usage
 Once the `generate` command was executed the `DynormoClient` class can be imported from the generated `dynormo` module.
@@ -202,13 +207,14 @@ type _Entity_KeyCondition = {
 type _Entity_FindManyInput = {
   where?: _Entity_FilterExpression;
   key?: _Entity_KeyCondition;
+  index?: string;
   limit?: number;
   startKey?: any;
 };
 ```
 
 The `where` attribute is used to define the filter expression for the query. The `key` attribute is used to define the key condition for the query. The `limit` attribute is used to define the maximum number of items to return. The `startKey` attribute is used to define the start key for the query. The `startKey` attribute is only used when paginating results.
-When no `key` attribute is provided, the `findMany` function will use a `SCAN` operation to retrieve the items. When a `key` attribute is provided, the `findMany` function will use a `QUERY` operation to retrieve the items.
+When no `key` attribute is provided, the `findMany` function will use a `SCAN` operation to retrieve the items. When a `key` attribute is provided, the `findMany` function will use a `QUERY` operation to retrieve the items. The `index` attribute is used to define the index to use for the `QUERY` operation. The `index` attribute is only used when a `key` attribute is provided.
 
 #### Function Signature
 
