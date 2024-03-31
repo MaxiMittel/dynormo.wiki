@@ -26,7 +26,10 @@ export type DynormoClientOptions = {
   client?: DynamoDBClient;
   tables?: {
     [key: string]: string;
-  }
+  },
+  validators?: {
+    [key: string]?: ValidationConfig<T, U>;
+  };
 };
 ```
 
@@ -34,7 +37,10 @@ You can pass your own `DynamoDBClient` instance to the `DynormoClient` construct
 
 The tables option is an object that maps the name of the table to the name of the entity. This is useful when you want to use a different name for the table than specified in the entity definition or when you want to use different tables for different environments.
 
+The validators option is an object that adds custom validation functions to the entity. The key of the object is the name of the entity. For more information see the [Validation](/validation) section.
+
 ### Usage
+
 Once the `generate` command was executed the `DynormoClient` class can be imported from the generated `dynormo` module.
 
 ```typescript
